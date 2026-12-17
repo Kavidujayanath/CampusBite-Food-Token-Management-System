@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CampusBite campus canteen and food token management system.">
+<title>CampusBite | Canteen Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-icon">B</span><span><b>CampusBite</b><small>CAMPUS DINING</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-view="dashboard"><span>▦</span> Dashboard</button>
+  <button class="nav" data-view="orders"><span>▤</span> Token Orders <i id="nav-orders">0</i></button>
+  <div class="nav-label gap">MANAGEMENT</div>
+  <button class="nav" data-view="menu"><span>♧</span> Food Menu</button>
+  <button class="nav" data-view="categories"><span>◈</span> Categories</button>
+  <div class="sidebar-bottom"><div class="online"><i></i> LOCAL DEMO MODE</div><p>Manage your campus canteen with ease.</p><div class="admin"><div class="admin-avatar">AD</div><div><b>Administrator</b><small>Campus Canteen</small></div><span>•••</span></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><div class="crumb">Campus Canteen <span>/</span> <b id="crumb">Dashboard</b></div><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><div class="saved-pill"><i></i> Changes saved in this browser</div><div class="avatar">AD</div></div></header>
+
+<section id="dashboard-view" class="view">
+  <div class="hero">
+    <div class="hero-copy"><span class="hero-tag">✦ &nbsp; CAMPUS DINING MANAGEMENT</span><h2>Serve better.<br><em>Manage smarter.</em></h2><p>Your canteen operations, menu and food tokens — all in one place.</p><button class="hero-cta" data-action="new-token">＋ Create a food token <b>→</b></button></div>
+    <div class="hero-visual"><div class="hero-ring ring1"></div><div class="hero-ring ring2"></div><div class="hero-emoji">🍱</div><span class="float-tag tag-a">Fresh menu ✦</span><span class="float-tag tag-b">Easy token system</span></div>
+    <div class="hero-foot">CAMPUSBITE MANAGEMENT SUITE <span>01 — OVERVIEW</span></div>
+  </div>
+  <div class="section-head"><div><span class="eyebrow">LIVE SNAPSHOT</span><h2>Today's overview</h2></div><span class="date-pill">◷ &nbsp; Current session</span></div>
+  <div class="stats">
+    <article class="stat stat-one"><div class="stat-label">Tokens issued <span>▣</span></div><strong id="stat-tokens">0</strong><small>All generated tokens</small><b class="stat-watermark">01</b></article>
+    <article class="stat stat-two"><div class="stat-label">Pending orders <span>◷</span></div><strong id="stat-pending">0</strong><small>Waiting to be served</small><b class="stat-watermark">02</b></article>
+    <article class="stat stat-three"><div class="stat-label">Served orders <span>✓</span></div><strong id="stat-served">0</strong><small>Successfully completed</small><b class="stat-watermark">03</b></article>
+    <article class="stat stat-four"><div class="stat-label">Total sales <span>₨</span></div><strong id="stat-sales">₨ 0</strong><small>Based on issued tokens</small><b class="stat-watermark">04</b></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="card create-card" id="quick-create">
+      <div class="card-heading"><div><span class="eyebrow">QUICK ACTION</span><h2>Issue a food token</h2><p>Choose a meal and create a token for a student.</p></div><span class="step-number">01</span></div>
+      <label>STUDENT NAME <small>OPTIONAL</small></label><input id="student-name" placeholder="Enter student name">
+      <label>SELECT FOOD CATEGORY</label><div id="quick-categories" class="quick-categories"></div>
+      <label for="quick-food">SELECT FOOD ITEM</label><select id="quick-food"></select>
+      <div class="food-summary" id="quick-summary"></div>
+      <button class="btn-primary full" id="quick-issue">Generate token <span>↗</span></button>
+      <div class="hint">ⓘ &nbsp;Menu and orders are saved in this browser only.</div>
+    </section>
+    <section class="card activity-card">
+      <div class="card-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Latest tokens</h2><p>Recently generated food tokens.</p></div><button class="btn-link" data-view="orders">View all →</button></div>
+      <div id="recent-orders" class="recent-orders"></div>
+      <div class="activity-foot"><i></i> Live updates as orders are created</div>
+    </section>
+  </div>
+  <section class="card popular-card"><div class="card-heading"><div><span class="eyebrow">CANTEEN MENU</span><h2>Available food items</h2><p>Your current menu at a glance.</p></div><button class="btn-outline" data-view="menu">Manage menu ↗</button></div><div id="dashboard-menu" class="food-grid"></div></section>
+</section>
+
+<section id="orders-view" class="view hidden">
+  <div class="page-banner"><div><span class="eyebrow">ORDER MANAGEMENT</span><h2>Token orders</h2><p>Review orders, print receipts and update serving status.</p></div><div class="banner-emoji">🎟️</div></div>
+  <div class="toolbar"><div><h2>All tokens <span class="count-chip" id="orders-count">0</span></h2><p>Orders created in this browser.</p></div><div class="toolbar-controls"><input id="order-search" placeholder="⌕  Search token or student"><select id="order-filter"><option value="All">All statuses</option><option>Pending</option><option>Served</option><option>Cancelled</option></select></div></div>
+  <section class="card table-card"><div class="table-wrap"><table><thead><tr><th>TOKEN ID</th><th>STUDENT</th><th>FOOD ITEM</th><th>PRICE</th><th>TIME</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="orders-table"></tbody></table></div><div id="orders-empty" class="empty"><div>🧾</div><b>No orders found</b><span>Create a food token to see it here.</span></div></section>
+</section>
+
+<section id="menu-view" class="view hidden">
+  <div class="page-banner"><div><span class="eyebrow">MENU CONTROL</span><h2>Food menu</h2><p>Add, edit, update prices or remove canteen food items.</p></div><div class="banner-emoji">🍽️</div></div>
+  <div class="toolbar"><div><h2>Menu items <span class="count-chip" id="menu-count">0</span></h2><p>Changes are saved automatically in this browser.</p></div><button class="btn-primary" id="add-food">＋ Add food item</button></div>
+  <div class="menu-tools"><input id="menu-search" placeholder="⌕  Search food item"><select id="menu-category-filter"><option value="All">All categories</option></select></div>
+  <div id="manage-menu-grid" class="manage-grid"></div>
+</section>
+
+<section id="categories-view" class="view hidden">
+  <div class="page-banner"><div><span class="eyebrow">MENU STRUCTURE</span><h2>Food categories</h2><p>Create and manage the categories used in your food menu.</p></div><div class="banner-emoji">◈</div></div>
+  <div class="category-layout"><section class="card category-form"><span class="eyebrow">NEW CATEGORY</span><h2>Add a category</h2><p>Create a category to organise food items.</p><label for="category-name">CATEGORY NAME</label><input id="category-name" placeholder="e.g. Breakfast"><label for="category-emoji">CATEGORY ICON / EMOJI</label><input id="category-emoji" maxlength="4" placeholder="🍳"><button class="btn-primary full" id="add-category">＋ Add category</button><div class="hint">You cannot remove a category while food items are assigned to it.</div></section><section class="card category-list-card"><div class="card-heading"><div><span class="eyebrow">CURRENT MENU STRUCTURE</span><h2>Your categories</h2><p>Manage the categories available in the canteen.</p></div></div><div id="category-list"></div></section></div>
+</section>
+<footer><span>© 2026 CampusBite · Campus Food Token Management</span><span>Built for a better campus dining experience <b>♥</b></span></footer>
+</main>
+</div>
+
+<div id="food-modal" class="overlay hidden"><form id="food-form" class="modal"><button type="button" class="modal-close" data-close="food-modal">×</button><span class="eyebrow">MENU MANAGEMENT</span><h2 id="food-modal-title">Add food item</h2><p>Add a meal and set its price for the canteen menu.</p><input type="hidden" id="edit-food-id"><label>FOOD NAME</label><input id="food-name" required placeholder="e.g. Chicken Rice"><label>CATEGORY</label><select id="food-category" required></select><label>PRICE (LKR)</label><input id="food-price" type="number" min="1" step="1" required placeholder="350"><label>FOOD EMOJI</label><input id="food-emoji" maxlength="4" placeholder="🍛"><div class="modal-actions"><button type="button" class="btn-outline" data-close="food-modal">Cancel</button><button class="btn-primary" type="submit">Save food item</button></div></form></div>
+
+<div id="receipt-modal" class="overlay hidden"><div class="receipt"><button class="modal-close" id="close-receipt">×</button><div class="receipt-brand">B.</div><span class="eyebrow">CAMPUS CANTEEN</span><h2>Food token</h2><p>Present this token at the food counter.</p><div class="receipt-token"><small>TOKEN NUMBER</small><b id="r-token">FT-0001</b></div><div class="receipt-line"><span>Student</span><b id="r-student"></b></div><div class="receipt-line"><span>Food</span><b id="r-food"></b></div><div class="receipt-line"><span>Amount</span><b id="r-price"></b></div><div class="receipt-line"><span>Time</span><b id="r-time"></b></div><div class="receipt-thanks">THANK YOU · HAVE A GREAT DAY</div><button class="btn-primary full print-btn" onclick="window.print()">Print token ↗</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
